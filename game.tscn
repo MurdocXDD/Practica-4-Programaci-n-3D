@@ -1,0 +1,199 @@
+[gd_scene load_steps=18 format=3 uid="uid://bvt4747kc5u2t"]
+
+[ext_resource type="Script" uid="uid://bybmqqa8053uc" path="res://game.gd" id="1_1il7v"]
+[ext_resource type="PackedScene" uid="uid://b1ot6gn6tms6h" path="res://lesson_reference/player_3d_template.tscn" id="1_w0p8v"]
+[ext_resource type="Script" uid="uid://31jh56gqo7ov" path="res://lesson_reference/game_manager.gd" id="5_ryrav"]
+[ext_resource type="PackedScene" uid="uid://diojogmqgr0pc" path="res://coin.tscn" id="6_eow3j"]
+[ext_resource type="PackedScene" uid="uid://cnedxfn2pxh2t" path="res://level/level.tscn" id="7_2frud"]
+[ext_resource type="Script" uid="uid://dglmgqrryaq2x" path="res://HUD.gd" id="7_eow3j"]
+[ext_resource type="AudioStream" uid="uid://dkjj1axc6gms0" path="res://hit-organic-cabbage-glove-omnidirectional-microphone-6.wav" id="8_215e1"]
+[ext_resource type="Script" uid="uid://rednd4n36y7b" path="res://pause_menu.gd" id="8_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://dc5cnhiusnupn" path="res://autoload/Enemy.tscn" id="9_vef74"]
+[ext_resource type="PackedScene" uid="uid://77n6iw45vutb" path="res://EnemyChaser.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://4spffo2r0vp" path="res://EnemyJumper.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://dxvwlq4bnpfxy" path="res://EnemyExploder.tscn" id="12_iotsf"]
+[ext_resource type="PackedScene" uid="uid://do65n36wr7xw5" path="res://EnemyTurret.tscn" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://cxp5hinqbxsxr" path="res://Enemy.tscn" id="15_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://bxg6oejpaitdt" path="res://level/interactable/flag/flag_reached_screen.tscn" id="19_cpgj4"]
+
+[sub_resource type="Gradient" id="Gradient_j5wjh"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vef74"]
+gradient = SubResource("Gradient_j5wjh")
+
+[node name="Game" type="Node"]
+script = ExtResource("1_1il7v")
+
+[node name="Player3DTemplate" parent="." instance=ExtResource("1_w0p8v")]
+transform = Transform3D(0.46793, 0, -0.883766, 0, 1, 0, 0.883766, 0, 0.46793, 5.59557, 1.52199, 0.897479)
+
+[node name="FlagReachedScreen" parent="." instance=ExtResource("19_cpgj4")]
+
+[node name="Level" parent="." instance=ExtResource("7_2frud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 31.4)
+
+[node name="GameManager" type="Node3D" parent="."]
+script = ExtResource("5_ryrav")
+
+[node name="Coin" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, -15.5356, 3.984, 3.69832)
+
+[node name="Coin2" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.39072, 1.87049, 1.80253)
+
+[node name="Coin3" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.398, 1.96426, 1.89592)
+
+[node name="Coin4" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7175, 3.46637, 4.63019)
+
+[node name="Coin5" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 0.953979, 0.299873, 0, -0.299873, 0.953979, -9.60003, 1.91322, 2.05158)
+
+[node name="Coin6" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3415, 6.72942, 8.00883)
+
+[node name="Coin7" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8241, 9.44751, 11.2766)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_eow3j")
+
+[node name="CoinLabel" type="Label" parent="HUD"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Monedas: 0"
+
+[node name="TimerLabel" type="Label" parent="HUD"]
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 102.0
+offset_bottom = 46.0
+text = "Tiempo: 0.0 s"
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD"]
+offset_left = 3.0
+offset_top = 49.0
+offset_right = 112.0
+offset_bottom = 73.0
+value = 100.0
+texture_progress = SubResource("GradientTexture1D_vef74")
+
+[node name="DamageSound" type="AudioStreamPlayer3D" parent="HUD"]
+stream = ExtResource("8_215e1")
+
+[node name="Coin8" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.0782, 9.13029, -2.02155)
+
+[node name="Coin21" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.4785, 9.13029, -16.8234)
+
+[node name="Coin22" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.7508, 9.13029, -26.3518)
+
+[node name="Coin23" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.124, 9.13029, -39.3211)
+
+[node name="Coin9" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.6104, 10.6141, 11.343)
+
+[node name="Coin10" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.326, 9.13029, 11.343)
+
+[node name="Coin11" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 664.057, 8.66871, 42.4044)
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+process_mode = 1
+script = ExtResource("8_j5wjh")
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu"]
+offset_left = -12.0
+offset_top = -7.0
+offset_right = 1046.0
+offset_bottom = 730.0
+color = Color(0.0443096, 0.0443096, 0.0443096, 0.584314)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu"]
+offset_top = -7.0
+offset_right = 1040.0
+offset_bottom = 719.0
+alignment = 1
+
+[node name="Reanudar" type="Button" parent="PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Reanudar
+"
+
+[node name="MenuPrincipal" type="Button" parent="PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Menu principal"
+
+[node name="Salir" type="Button" parent="PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Salir"
+
+[node name="EnemyChaser" parent="." instance=ExtResource("10_hve3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7496, 2.38839, 5.0543)
+
+[node name="Coin12" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, 3930.85, 3.27754, -0.869931)
+
+[node name="Coin13" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, -30.9701, 8.86703, -42.8302)
+
+[node name="Coin14" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, 178.548, 9.46751, -0.880238)
+
+[node name="Coin15" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, -32.6665, 8.73153, -35.5768)
+
+[node name="Coin16" parent="." groups=["coins"] instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0.000785398, 0, 1, 0, -0.000785398, 0, 1, 4333.27, 12.6036, -9.191)
+
+[node name="EnemyExploder2" parent="." instance=ExtResource("12_iotsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.2531, 8.5, -14.8944)
+
+[node name="EnemyTurret2" parent="." instance=ExtResource("13_lc2xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.1302, 9.81211, 22.169)
+
+[node name="EnemyTurret3" parent="." instance=ExtResource("13_lc2xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3638, 1.99516, 8.47849)
+
+[node name="EnemyTurret4" parent="." instance=ExtResource("13_lc2xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.81875, -63.0414, 59.0303)
+
+[node name="EnemyTurret5" parent="." instance=ExtResource("13_lc2xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.8326, -110.832, 59.4469)
+
+[node name="EnemyJumper2" parent="." instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.0496, 9, -5.63912)
+
+[node name="EnemyJumper3" parent="." instance=ExtResource("11_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2621, 8.97168, -30.6876)
+
+[node name="EnemyChaser2" parent="." instance=ExtResource("10_hve3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2101, 8.32676, -51.4486)
+
+[node name="Enemy2" parent="." instance=ExtResource("15_7sc4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.67845, 0.0409594, -2.53856)
+
+[node name="Enemy3" parent="." instance=ExtResource("9_vef74")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.82105, 2.26959, -0.970389)
+
+[node name="Coin17" parent="." instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7793, 1.76618, 8.25432)
+
+[node name="Coin18" parent="." instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4433, 0.457898, 1.77157)
+
+[node name="Coin19" parent="." instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0127, 0.457897, 7.80441)
+
+[node name="Coin20" parent="." instance=ExtResource("6_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8607, 0.457897, 2.43913)
+
+[connection signal="collected" from="Coin" to="GameManager" method="_on_coin_collected"]
+[connection signal="collected" from="Coin" to="HUD" method="_on_coin_collected"]

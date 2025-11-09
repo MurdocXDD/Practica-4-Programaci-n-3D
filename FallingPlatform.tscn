@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://yaq6x1e4f1q7"]
+
+[ext_resource type="Script" uid="uid://de4rou4xa774y" path="res://falling_platform.gd" id="1_xvl4r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xvl4r"]
+size = Vector3(1.99146, 0.320801, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xvl4r"]
+size = Vector3(2, 0.3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mctgn"]
+albedo_color = Color(0.564399, 0.322657, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mctgn"]
+size = Vector3(1.85895, 0.290283, 1.85059)
+
+[node name="FallingPlatform" type="Node3D"]
+script = ExtResource("1_xvl4r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.85139, -0.0098877, -0.0312445, -0.0297117)
+shape = SubResource("BoxShape3D_xvl4r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("BoxMesh_xvl4r")
+surface_material_override/0 = SubResource("StandardMaterial3D_mctgn")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0123596, -0.00402832, -0.0219727)
+shape = SubResource("BoxShape3D_mctgn")
